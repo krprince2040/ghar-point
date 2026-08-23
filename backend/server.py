@@ -526,6 +526,8 @@ async def create_property(body: PropertyIn, admin: dict = Depends(require_admin)
         data["cover_image"] = data["images"][0]
     if not data.get("owner_phone"):
         data["owner_phone"] = DEFAULT_WHATSAPP_NUMBER
+    else:
+        data["owner_phone"] = "".join(ch for ch in str(data["owner_phone"]) if ch.isdigit())
     data["property_id"] = f"prop_{uuid.uuid4().hex[:12]}"
     data["owner_id"] = admin["user_id"]
     data["active"] = True
@@ -549,6 +551,8 @@ async def update_property(property_id: str, body: PropertyIn, admin: dict = Depe
         data["cover_image"] = data["images"][0]
     if not data.get("owner_phone"):
         data["owner_phone"] = existing.get("owner_phone") or DEFAULT_WHATSAPP_NUMBER
+    else:
+        data["owner_phone"] = "".join(ch for ch in str(data["owner_phone"]) if ch.isdigit())
     data["updated_at"] = now_utc()
     await db.properties.update_one({"property_id": property_id}, {"$set": data})
     fresh = await db.properties.find_one({"property_id": property_id}, {"_id": 0})

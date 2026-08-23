@@ -147,6 +147,12 @@ export default function PropertyDetails() {
     specs.push({ icon: "resize-outline", label: "Area", value: `${property.area} sqft` });
   specs.push({ icon: "home-outline", label: "Type", value: PROPERTY_TYPE_LABEL[property.type] });
 
+  // Per-listing owner contact (masked for privacy), falls back to app default.
+  const rawPhone = (property.owner_phone || whatsappNumber || "").replace(/[^0-9]/g, "");
+  const ownerContact = rawPhone
+    ? `+${rawPhone.slice(0, 2)} ${rawPhone.slice(2, 6)}••••${rawPhone.slice(-2)}`
+    : "";
+
   return (
     <View style={styles.container}>
       <ScrollView
@@ -271,10 +277,15 @@ export default function PropertyDetails() {
             <View style={styles.ownerAvatar}>
               <Ionicons name="business-outline" size={22} color={COLORS.onBrandSecondary} />
             </View>
-            <View>
+            <View style={{ flex: 1 }}>
               <Text style={styles.ownerName}>{property.owner_name || "Ghar Point"}</Text>
-              <Text style={styles.ownerSub}>Verified listing</Text>
+              <Text style={styles.ownerSub}>
+                {ownerContact ? `Contact: ${ownerContact}` : "Verified listing"}
+              </Text>
             </View>
+            <Pressable style={styles.ownerWhatsBtn} onPress={onWhatsApp} testID="owner-whatsapp-button">
+              <Ionicons name="logo-whatsapp" size={22} color={COLORS.whatsapp} />
+            </Pressable>
           </View>
         </View>
       </ScrollView>
@@ -435,6 +446,14 @@ const styles = StyleSheet.create({
   },
   ownerName: { fontFamily: FONTS.bold, fontSize: FONT_SIZES.lg, color: COLORS.onSurface },
   ownerSub: { fontFamily: FONTS.regular, fontSize: FONT_SIZES.base, color: COLORS.muted },
+  ownerWhatsBtn: {
+    width: 46,
+    height: 46,
+    borderRadius: RADIUS.pill,
+    backgroundColor: "#E7F9EE",
+    alignItems: "center",
+    justifyContent: "center",
+  },
   actionBar: {
     position: "absolute",
     bottom: 0,
