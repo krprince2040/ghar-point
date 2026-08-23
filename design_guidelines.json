@@ -1,0 +1,214 @@
+{
+  "app_name": "Ghar Point",
+  "personality": "1 iOS-Native Clean",
+  "personality_one_liner": "A clean, trustworthy, and content-forward property marketplace that feels distinctly native and reliable.",
+  "color": {
+    "light": {
+      "surface": "#FFFFFF",
+      "onSurface": "#1A231F",
+      "surfaceSecondary": "#F5F8F6",
+      "onSurfaceSecondary": "#3C4A42",
+      "surfaceTertiary": "#E9EFEA",
+      "onSurfaceTertiary": "#2D3832",
+      "surfaceInverse": "#111714",
+      "onSurfaceInverse": "#F5F8F6",
+      "brand": "#147D55",
+      "brandPrimary": "#147D55",
+      "onBrandPrimary": "#FFFFFF",
+      "brandSecondary": "#E6F4ED",
+      "onBrandSecondary": "#0E5E3F",
+      "brandTertiary": "#CFE8DC",
+      "onBrandTertiary": "#0B4A31",
+      "success": "#147D55",
+      "onSuccess": "#FFFFFF",
+      "warning": "#D97706",
+      "onWarning": "#FFFFFF",
+      "error": "#DC2626",
+      "onError": "#FFFFFF",
+      "info": "#0F766E",
+      "onInfo": "#FFFFFF",
+      "border": "#E1E8E4",
+      "borderStrong": "#B0C2B8",
+      "divider": "#EBF0EC"
+    },
+    "dark": {
+      "surface": "#0F1412",
+      "onSurface": "#E3EBE7",
+      "surfaceSecondary": "#1A231F",
+      "onSurfaceSecondary": "#A3B5AA",
+      "surfaceTertiary": "#23302B",
+      "onSurfaceTertiary": "#C2D1C8",
+      "surfaceInverse": "#F5F8F6",
+      "onSurfaceInverse": "#111714",
+      "brand": "#23A373",
+      "brandPrimary": "#23A373",
+      "onBrandPrimary": "#003823",
+      "brandSecondary": "#1A3326",
+      "onBrandSecondary": "#61D1A1",
+      "brandTertiary": "#11261B",
+      "onBrandTertiary": "#45B886",
+      "success": "#23A373",
+      "onSuccess": "#003823",
+      "warning": "#F59E0B",
+      "onWarning": "#3B2300",
+      "error": "#F87171",
+      "onError": "#450A0A",
+      "info": "#2DD4BF",
+      "onInfo": "#042F2E",
+      "border": "#2B3831",
+      "borderStrong": "#4A5E53",
+      "divider": "#1E2924"
+    }
+  },
+  "typography": {
+    "displayFontFamily": "Plus Jakarta Sans",
+    "textFontFamily": "Plus Jakarta Sans",
+    "scale": {
+      "sm": 12,
+      "base": 14,
+      "lg": 16,
+      "xl": 20,
+      "2xl": 24
+    }
+  },
+  "spacing": {
+    "rule": "Generous vertical breathing room. Cards must not touch screen edges (use lg margin). Padding drives hierarchy instead of harsh borders.",
+    "xs": 4,
+    "sm": 8,
+    "md": 12,
+    "lg": 16,
+    "xl": 24,
+    "2xl": 32,
+    "3xl": 48
+  },
+  "radius_tokens": {
+    "sm": 6,
+    "md": 12,
+    "lg": 20,
+    "pill": 999
+  },
+  "shadow_tier": "1",
+  "navigation": "bottom_tabs",
+  "icon_set": "Ionicons",
+  "glassmorphism": {
+    "enabled": true,
+    "do's": [
+      "Sticky header over scrolling property lists",
+      "Bottom tab bar background",
+      "Sticky bottom action bar on Property Details screen containing 'WhatsApp' and 'I\\'m Interested' CTAs",
+      "Property feature badges over hero imagery"
+    ],
+    "dont's": [
+      "Input fields",
+      "Regular property cards in lists",
+      "Admin dashboard widgets"
+    ]
+  },
+  "platform_libraries": {
+    "glass": {
+      "ios": "expo-glass-effect",
+      "android": "expo-blur",
+      "low_end_android_fallback": "solid surfaceSecondary"
+    },
+    "image": "expo-image",
+    "blur": "expo-blur",
+    "bottom_sheet": "@gorhom/bottom-sheet",
+    "animation": "react-native-reanimated",
+    "gesture": "react-native-gesture-handler"
+  },
+  "screens": [
+    {
+      "name": "Auth",
+      "purpose": "Secure entry via Google or Mobile OTP.",
+      "states": {
+        "loading": "Spinner centered on screen",
+        "empty": "N/A",
+        "error": "Error toast or inline message for invalid OTP"
+      },
+      "layout": "Clean top-heavy layout with app logo and welcoming copy. Large touch targets for Google Login button and Mobile Number input field. Bottom-sticky 'Continue' CTA. KeyboardAvoidingView wrapping the OTP input."
+    },
+    {
+      "name": "Home",
+      "purpose": "Discover properties via a feed, quick categories, and recommendations.",
+      "states": {
+        "loading": "Skeleton loaders for property cards",
+        "empty": "Illustration of an empty room with 'No properties found' text and clear filters CTA",
+        "error": "Readable error message with a 'Retry' CTA button"
+      },
+      "layout": "Header with brand logo and global search bar (glass effect if scrolled). Horizontal scrolling row of category pills (PG, Flat, Land). Vertical list of 'Featured' property cards. Property card: Image top (with available/sold status badge over it), Title, location, price, and specs (BHK/Sqft) below. Cards fill horizontal width minus padding."
+    },
+    {
+      "name": "Property Details",
+      "purpose": "Show full context of a single listing and drive lead conversion.",
+      "states": {
+        "loading": "Skeleton loader replacing hero gallery and text",
+        "empty": "N/A",
+        "error": "Property unavailable message with 'Go Back' CTA"
+      },
+      "layout": "Large hero image gallery (horizontal scroll/pager) at the top. Safe-area top back button with glass background. Below image: Title, Price, Location, scannable icons for BHK/SqFt/Type. Map preview section. Sticky bottom bar using glassmorphism containing two equal-weight or primary/secondary CTA buttons: 'WhatsApp' and 'I\\'m Interested'."
+    },
+    {
+      "name": "Search & Filter (Bottom Sheet)",
+      "purpose": "Refine property results quickly.",
+      "states": {
+        "loading": "N/A",
+        "empty": "N/A",
+        "error": "N/A"
+      },
+      "layout": "@gorhom/bottom-sheet component. Handle at top. Segmented control for Type (PG/Flat/Land). Sliders for price. Wrap-flex chips for BHK and Furnishing. Sticky bottom CTA 'Apply Filters' floating above safe area."
+    },
+    {
+      "name": "Admin Dashboard",
+      "purpose": "High-level overview of property metrics and recent inquiries.",
+      "states": {
+        "loading": "Skeleton stat cards",
+        "empty": "N/A",
+        "error": "Error fetching stats message with 'Retry' CTA"
+      },
+      "layout": "2-column grid of stat cards (Total, Available, Sold, Rented, Users) using surfaceSecondary blocks. List of recent inquiries below. Prominent FAB (Floating Action Button) to 'Add Property'."
+    }
+  ],
+  "images": {
+    "app_logo_placeholder": {
+      "url": "https://images.pexels.com/photos/6289048/pexels-photo-6289048.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "alt": "Green stylized house logo"
+    },
+    "hero_apartment_exterior": {
+      "url": "https://images.pexels.com/photos/14998334/pexels-photo-14998334.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "alt": "Modern apartment building exterior"
+    },
+    "hero_apartment_interior": {
+      "url": "https://images.pexels.com/photos/29012619/pexels-photo-29012619.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "alt": "Minimalist living room interior"
+    },
+    "hero_vacant_land": {
+      "url": "https://images.pexels.com/photos/11201060/pexels-photo-11201060.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "alt": "Drone view of vacant land near residential area"
+    },
+    "empty_state_illustration": {
+      "url": "https://images.pexels.com/photos/7203775/pexels-photo-7203775.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "alt": "Empty room with cardboard boxes"
+    }
+  },
+  "haptics": {
+    "events": {
+      "primary_cta_tap": "impactLight",
+      "tab_change": "selection",
+      "filter_apply": "impactMedium",
+      "interest_registered": "notificationSuccess",
+      "like_property": "impactLight",
+      "error_state": "notificationError"
+    }
+  },
+  "instructions_to_main_agent": [
+    "Use '1 iOS-Native Clean' personality. Emphasize generous padding, large tap targets, and clean typography (Plus Jakarta Sans).",
+    "Strictly follow the color palette. No blues, purples, or indigos. Primary brand color is Emerald Green.",
+    "Status badges styling: AVAILABLE (success token), SOLD (error token), RENTED (warning token), INACTIVE (surfaceTertiary token).",
+    "For the Property Detail screen, ensure a sticky bottom action bar (glassmorphism if supported, or solid surface otherwise) housing 'WhatsApp' and 'I\\'m Interested' buttons. The content must scroll fully behind this bar without getting clipped (add bottom padding to scroll view).",
+    "Property cards in the Home feed should stretch to fill the screen width minus horizontal padding. Do not use 48% width side-by-side unless explicitly on tablet.",
+    "Use expo-image for all properties. For images with text on top (e.g., status badges or back buttons over hero image), apply a linear-gradient scrim (top-down or bottom-up depending on element placement) to guarantee contrast.",
+    "Apply 'selection' haptic feedback when toggling filter chips or segmented controls, and 'impactLight' on main CTAs.",
+    "Ensure Loading, Empty, and Error states take up flex: 1 and center their content.",
+    "Admin Dashboard requires a separate Stack/Dashboard navigation architecture distinct from the user's Bottom Tabs."
+  ]
+}
