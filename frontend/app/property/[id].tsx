@@ -25,7 +25,7 @@ import { useToast } from "@/src/context/ToastContext";
 import { LoadingState, ErrorState } from "@/src/components/States";
 import { StatusBadge } from "@/src/components/StatusBadge";
 import { formatPrice } from "@/src/utils/format";
-import { openWhatsApp, openMap } from "@/src/utils/whatsapp";
+import { openWhatsApp, openMap, openDialer } from "@/src/utils/whatsapp";
 import { COLORS, FONTS, FONT_SIZES, RADIUS, SPACING, SHADOW } from "@/src/theme/theme";
 
 const { width } = Dimensions.get("window");
@@ -116,6 +116,13 @@ export default function PropertyDetails() {
     const msg = `Hi, I am interested in the property listed on Ghar Point: ${property.title}.`;
     const ok = await openWhatsApp(phone, msg);
     if (!ok) toast.show("WhatsApp is not available on this device", "error");
+  };
+
+  const onCall = async () => {
+    if (!property) return;
+    const phone = property.owner_phone || whatsappNumber;
+    const ok = await openDialer(phone);
+    if (!ok) toast.show("Calling is not available on this device", "error");
   };
 
   if (loading) {
@@ -278,11 +285,22 @@ export default function PropertyDetails() {
               <Ionicons name="business-outline" size={22} color={COLORS.onBrandSecondary} />
             </View>
             <View style={{ flex: 1 }}>
-              <Text style={styles.ownerName}>{property.owner_name || "Ghar Point"}</Text>
+              <View style={styles.ownerNameRow}>
+                <Text style={styles.ownerName}>{property.owner_name || "Ghar Point"}</Text>
+                {property.owner_verified ? (
+                  <View style={styles.verifiedPill} testID="owner-verified-badge">
+                    <Ionicons name="checkmark-circle" size={14} color={COLORS.success} />
+                    <Text style={styles.verifiedText}>Verified</Text>
+                  </View>
+                ) : null}
+              </View>
               <Text style={styles.ownerSub}>
                 {ownerContact ? `Contact: ${ownerContact}` : "Verified listing"}
               </Text>
             </View>
+            <Pressable style={styles.ownerCallBtn} onPress={onCall} testID="owner-call-button">
+              <Ionicons name="call" size={20} color={COLORS.brandPrimary} />
+            </Pressable>
             <Pressable style={styles.ownerWhatsBtn} onPress={onWhatsApp} testID="owner-whatsapp-button">
               <Ionicons name="logo-whatsapp" size={22} color={COLORS.whatsapp} />
             </Pressable>
@@ -292,6 +310,9 @@ export default function PropertyDetails() {
 
       {/* Sticky action bar */}
       <View style={[styles.actionBar, { paddingBottom: Math.max(insets.bottom, SPACING.md) }]}>
+        <Pressable style={styles.callBtn} onPress={onCall} testID="call-button">
+          <Ionicons name="call" size={22} color={COLORS.brandPrimary} />
+        </Pressable>
         <Pressable style={styles.whatsappBtn} onPress={onWhatsApp} testID="whatsapp-button">
           <Ionicons name="logo-whatsapp" size={22} color="#FFFFFF" />
           <Text style={styles.whatsappText}>WhatsApp</Text>
@@ -445,7 +466,26 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   ownerName: { fontFamily: FONTS.bold, fontSize: FONT_SIZES.lg, color: COLORS.onSurface },
+  ownerNameRow: { flexDirection: "row", alignItems: "center", gap: SPACING.sm, flexWrap: "wrap" },
+  verifiedPill: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 3,
+    backgroundColor: "#E7F6EE",
+    paddingHorizontal: SPACING.sm,
+    paddingVertical: 2,
+    borderRadius: RADIUS.pill,
+  },
+  verifiedText: { fontFamily: FONTS.bold, fontSize: 11, color: COLORS.success },
   ownerSub: { fontFamily: FONTS.regular, fontSize: FONT_SIZES.base, color: COLORS.muted },
+  ownerCallBtn: {
+    width: 46,
+    height: 46,
+    borderRadius: RADIUS.pill,
+    backgroundColor: COLORS.brandSecondary,
+    alignItems: "center",
+    justifyContent: "center",
+  },
   ownerWhatsBtn: {
     width: 46,
     height: 46,
@@ -473,9 +513,19 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     gap: SPACING.sm,
     height: 52,
-    paddingHorizontal: SPACING.xl,
+    paddingHorizontal: SPACING.lg,
     borderRadius: RADIUS.md,
     backgroundColor: COLORS.whatsapp,
+  },
+  callBtn: {
+    width: 52,
+    height: 52,
+    borderRadius: RADIUS.md,
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: COLORS.brandSecondary,
+    borderWidth: 1.5,
+    borderColor: COLORS.brandPrimary,
   },
   whatsappText: { fontFamily: FONTS.bold, fontSize: FONT_SIZES.lg, color: "#FFFFFF" },
   interestBtn: {

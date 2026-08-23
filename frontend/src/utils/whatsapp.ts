@@ -28,8 +28,18 @@ export async function openWhatsApp(phone: string, message: string): Promise<bool
   }
 }
 
-export async function openMap(lat?: number | null, lng?: number | null, label?: string) {
-  if (lat == null || lng == null) return;
+export async function openDialer(phone: string): Promise<boolean> {
+  const clean = (phone || "").replace(/[^0-9]/g, "");
+  if (!clean) return false;
+  try {
+    await Linking.openURL(`tel:${clean}`);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export async function openMap(lat?: number | null, lng?: number | null, label?: string) {  if (lat == null || lng == null) return;
   const q = `${lat},${lng}`;
   const url =
     Platform.OS === "ios"

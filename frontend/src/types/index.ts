@@ -57,6 +57,7 @@ export interface Property {
   featured: boolean;
   owner_name?: string | null;
   owner_phone?: string | null;
+  owner_verified?: boolean;
   created_at?: string | null;
 }
 

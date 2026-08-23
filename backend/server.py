@@ -144,6 +144,7 @@ class PropertyIn(BaseModel):
     featured: bool = False
     owner_name: Optional[str] = None
     owner_phone: Optional[str] = None
+    owner_verified: bool = False
 
 
 class StatusUpdateIn(BaseModel):
@@ -803,6 +804,10 @@ async def on_startup():
     except Exception as e:
         logger.warning("Index creation issue: %s", e)
 
+    # Backfill: existing listings created before verification flag are treated as verified.
+    await db.properties.update_many({"owner_verified": {"$exists": False}},
+                                    {"$set": {"owner_verified": True}})
+
     admin = await db.users.find_one({"email": ADMIN_EMAIL})
     if not admin:
         admin = {
@@ -820,6 +825,7 @@ async def on_startup():
             doc["owner_id"] = admin_id
             doc["owner_name"] = "Ghar Point"
             doc["owner_phone"] = DEFAULT_WHATSAPP_NUMBER
+            doc["owner_verified"] = True
             doc["cover_image"] = doc["images"][0] if doc.get("images") else None
             doc["active"] = True
             doc["created_at"] = now_utc()

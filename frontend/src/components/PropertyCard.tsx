@@ -53,9 +53,14 @@ export function PropertyCard({
       </View>
       <View style={styles.body}>
         <Text style={styles.price}>{formatPrice(property.price)}</Text>
-        <Text style={styles.title} numberOfLines={1}>
-          {property.title}
-        </Text>
+        <View style={styles.titleRow}>
+          <Text style={styles.title} numberOfLines={1}>
+            {property.title}
+          </Text>
+          {property.owner_verified ? (
+            <Ionicons name="checkmark-circle" size={16} color={COLORS.success} testID="card-verified-tick" />
+          ) : null}
+        </View>
         <View style={styles.locationRow}>
           <Ionicons name="location-outline" size={14} color={COLORS.muted} />
           <Text style={styles.location} numberOfLines={1}>
@@ -105,6 +110,7 @@ const styles = StyleSheet.create({
     color: COLORS.brand,
   },
   body: { padding: SPACING.lg, gap: 3 },
+  titleRow: { flexDirection: "row", alignItems: "center", gap: 4 },
   price: {
     fontFamily: FONTS.extrabold,
     fontSize: FONT_SIZES.xl,
@@ -114,6 +120,7 @@ const styles = StyleSheet.create({
     fontFamily: FONTS.semibold,
     fontSize: FONT_SIZES.lg,
     color: COLORS.onSurface,
+    flexShrink: 1,
   },
   locationRow: { flexDirection: "row", alignItems: "center", gap: 3, marginTop: 2 },
   location: {

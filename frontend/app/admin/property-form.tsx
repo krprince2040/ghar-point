@@ -82,6 +82,7 @@ export default function PropertyForm() {
   const [ownerPhone, setOwnerPhone] = useState("");
   const [parking, setParking] = useState(false);
   const [featured, setFeatured] = useState(false);
+  const [ownerVerified, setOwnerVerified] = useState(false);
   const [images, setImages] = useState<string[]>([]);
   const [uploading, setUploading] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -112,6 +113,7 @@ export default function PropertyForm() {
       setOwnerPhone(p.owner_phone || "");
       setParking(!!p.parking);
       setFeatured(!!p.featured);
+      setOwnerVerified(!!p.owner_verified);
       setImages(p.images || []);
     } catch {
       toast.show("Could not load property", "error");
@@ -198,6 +200,7 @@ export default function PropertyForm() {
       cover_image: images[0],
       owner_name: ownerName.trim() || undefined,
       owner_phone: ownerPhone.trim() || undefined,
+      owner_verified: ownerVerified,
     };
     try {
       if (isEdit) {
@@ -409,6 +412,19 @@ export default function PropertyForm() {
           value={ownerPhone}
           onChangeText={setOwnerPhone}
         />
+        <View style={styles.toggleRow}>
+          <View style={{ flex: 1 }}>
+            <Text style={styles.toggleLabel}>Verified owner</Text>
+            <Text style={styles.toggleHint}>Show a green tick once you've confirmed this number</Text>
+          </View>
+          <Switch
+            testID="form-owner-verified"
+            value={ownerVerified}
+            onValueChange={setOwnerVerified}
+            trackColor={{ true: COLORS.success, false: COLORS.borderStrong }}
+            thumbColor="#FFF"
+          />
+        </View>
 
         <Text style={[styles.section, { marginTop: SPACING.sm }]}>Images</Text>
         <View style={styles.imagesWrap}>
@@ -514,6 +530,7 @@ const styles = StyleSheet.create({
     borderBottomColor: COLORS.divider,
   },
   toggleLabel: { fontFamily: FONTS.semibold, fontSize: FONT_SIZES.lg, color: COLORS.onSurface },
+  toggleHint: { fontFamily: FONTS.regular, fontSize: FONT_SIZES.sm, color: COLORS.muted, marginTop: 1 },
   imagesWrap: { flexDirection: "row", flexWrap: "wrap", gap: SPACING.md },
   imgThumb: { width: 92, height: 92, borderRadius: RADIUS.md, overflow: "hidden", backgroundColor: COLORS.surfaceTertiary },
   imgThumbImg: { width: "100%", height: "100%" },
