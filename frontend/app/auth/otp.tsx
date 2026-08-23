@@ -92,7 +92,7 @@ export default function Otp() {
         {devOtp ? (
           <View style={styles.devHint} testID="dev-otp-hint">
             <Ionicons name="information-circle" size={18} color={COLORS.info} />
-            <Text style={styles.devHintText}>Dev mode OTP: {devOtp}</Text>
+            <Text style={styles.devHintText}>DEV/TEST mode — use OTP: {devOtp}</Text>
           </View>
         ) : null}
 

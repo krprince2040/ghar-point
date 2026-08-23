@@ -39,7 +39,10 @@ ADMIN_EMAIL = os.environ.get('ADMIN_EMAIL', 'admin@gharpoint.com')
 ADMIN_PASSWORD = os.environ.get('ADMIN_PASSWORD', 'Admin@12345')
 DEFAULT_WHATSAPP_NUMBER = os.environ.get('DEFAULT_WHATSAPP_NUMBER', '916303766372')
 
-MSG91_CONFIGURED = bool(MSG91_AUTHKEY) and not MSG91_AUTHKEY.startswith('PLACEHOLDER')
+MSG91_CONFIGURED = (
+    bool(MSG91_AUTHKEY) and not MSG91_AUTHKEY.startswith('PLACEHOLDER')
+    and bool(MSG91_TEMPLATE_ID) and not MSG91_TEMPLATE_ID.startswith('PLACEHOLDER')
+)
 
 EMERGENT_KEY = os.environ.get('EMERGENT_LLM_KEY')
 STORAGE_BASE = (os.environ.get("INTEGRATION_PROXY_URL") or "").strip() or "https://integrations.emergentagent.com"
@@ -330,15 +333,17 @@ async def request_otp(body: RequestOtpIn):
                                                      "created_at": now_utc()}}, upsert=True)
         return {"ok": True, "message": "OTP sent", "dev_mode": False}
 
-    # Dev fallback (no MSG91 creds) — testable OTP, real provider swaps in via .env
-    code = f"{random.randint(0, 999999):06d}"
+    # ---- DEVELOPMENT / TEST OTP (no real SMS) ----
+    # Fixed OTP for dev/testing. When MSG91 creds are added to .env, the block
+    # above takes over automatically and this mock is bypassed — no flow changes.
+    DEV_OTP = "123456"
     await db.otp_challenges.update_one({"mobile": mobile},
                                        {"$set": {"mobile": mobile, "provider": "dev",
-                                                 "otp_hash": hash_value(code),
-                                                 "expires_at": now_utc() + timedelta(minutes=5),
+                                                 "otp_hash": hash_value(DEV_OTP),
+                                                 "expires_at": now_utc() + timedelta(minutes=10),
                                                  "attempts": 0, "created_at": now_utc()}}, upsert=True)
-    logger.info("DEV OTP issued for mobile ending %s", mobile[-4:])
-    return {"ok": True, "message": "OTP sent (dev mode)", "dev_mode": True, "dev_otp": code}
+    logger.info("DEV/TEST OTP mode: fixed code for mobile ending %s", mobile[-4:])
+    return {"ok": True, "message": "DEV/TEST mode: use OTP 123456", "dev_mode": True, "dev_otp": DEV_OTP}
 
 
 @api_router.post("/auth/verify-otp")
